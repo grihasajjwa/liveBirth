@@ -18,3 +18,6 @@ npm install
 cp .env.example .env   # Add your MONGODB_URI
 npm start              # Runs at http://localhost:5000
 ```
+# Replace with your MongoDB Atlas connection string (URN/URI)
+MONGODB_URI=mongodb+srv://grihasajjwa14:G24589c6@<cluster-url>/subcentre_delivery_db?retryWrites=true&w=majority
+LOCK_PASSWORD=121
