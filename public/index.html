@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Birth &amp; MR1/MR2 Verification Portal</title>
+  <title>Sub-Centre Delivery Report Verification Portal — Tufanganj-I</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
+  <!-- Header -->
   <header class="bg-emerald-800 text-white shadow-md">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div>
         <h1 class="text-xl md:text-2xl font-bold tracking-tight">
-          <i class="fa-solid fa-hospital-user mr-2"></i>Live Birth &amp; MR1/MR2 Verification Portal
+          <i class="fa-solid fa-hospital-user mr-2"></i>Sub-Centre Delivery Report Portal
         </h1>
-        <p class="text-emerald-100 text-sm">Sub-Centre Wise Verification &amp; Discrepancy Update System (LIVE BIRTH (2))</p>
+        <p class="text-emerald-100 text-sm">Block: Tufanganj-I &bull; Client Verification &amp; Discrepancy Update System (Apr–Nov 2026)</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <button onclick="openUploadModal()" class="bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow transition">
@@ -28,8 +29,15 @@
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-5">
+    <!-- Filter Panel -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Gram Panchayat (GP)</label>
+          <select id="gpFilter" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            <option value="ALL">All GPs</option>
+          </select>
+        </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Sub-Centre</label>
           <select id="subcentreFilter" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
@@ -37,9 +45,9 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Month (Live Birth Cohort)</label>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Month</label>
           <select id="monthFilter" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-            <option value="ALL">All Months</option>
+            <option value="ALL">All Months (Apr–Nov 2026)</option>
           </select>
         </div>
         <div>
@@ -50,7 +58,8 @@
       </div>
     </section>
 
-    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <!-- Summary Cards -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4" id="summaryCards">
       <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
         <p class="text-xs text-slate-500 font-semibold uppercase">Rows Shown</p>
         <p id="statTotal" class="text-2xl font-bold text-slate-800 mt-1">0</p>
@@ -64,30 +73,30 @@
         <p id="statPending" class="text-2xl font-bold text-amber-600 mt-1">0</p>
       </div>
       <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-        <p class="text-xs text-blue-600 font-semibold uppercase">Total MR1 / MR2</p>
-        <p id="statMr" class="text-2xl font-bold text-blue-700 mt-1">0 / 0</p>
+        <p class="text-xs text-blue-600 font-semibold uppercase">Total Live Birth</p>
+        <p id="statBirths" class="text-2xl font-bold text-blue-700 mt-1">0</p>
       </div>
     </section>
 
+    <!-- Alert Banner -->
     <div id="alertBox" class="hidden rounded-lg px-4 py-3 text-sm font-medium"></div>
 
+    <!-- Data Table -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
           <thead class="bg-slate-100 text-slate-700">
             <tr>
+              <th class="px-3 py-3 text-left font-semibold">Month</th>
+              <th class="px-3 py-3 text-left font-semibold">GP Name</th>
               <th class="px-3 py-3 text-left font-semibold">Sub-Centre</th>
-              <th class="px-2 py-3 text-left font-semibold">LB1 Month</th>
-              <th class="px-2 py-3 text-center font-semibold">LB1</th>
-              <th class="px-2 py-3 text-left font-semibold">MR1 Month</th>
-              <th class="px-2 py-3 text-center font-semibold">MR1</th>
-              <th class="px-2 py-3 text-left font-semibold">LB2 Month</th>
-              <th class="px-2 py-3 text-center font-semibold">LB2</th>
-              <th class="px-2 py-3 text-left font-semibold">MR2 Month</th>
-              <th class="px-2 py-3 text-center font-semibold">MR2</th>
-              <th class="px-2 py-3 text-center font-semibold bg-amber-50">Gap<br/>LB-MR1</th>
-              <th class="px-2 py-3 text-center font-semibold bg-amber-50">Gap<br/>LB-MR2</th>
-              <th class="px-2 py-3 text-center font-semibold bg-amber-50">Gap<br/>MR1-MR2</th>
+              <th class="px-2 py-3 text-center font-semibold">Govt.<br/>Norm</th>
+              <th class="px-2 py-3 text-center font-semibold">Govt.<br/>C-Del</th>
+              <th class="px-2 py-3 text-center font-semibold">Pvt.<br/>Norm</th>
+              <th class="px-2 py-3 text-center font-semibold">Pvt.<br/>C-Del</th>
+              <th class="px-2 py-3 text-center font-semibold">Trained<br/>Dai</th>
+              <th class="px-2 py-3 text-center font-semibold">Untrained<br/>Dai</th>
+              <th class="px-3 py-3 text-center font-semibold bg-emerald-50">Total<br/>Birth</th>
               <th class="px-3 py-3 text-left font-semibold">Remarks</th>
               <th class="px-3 py-3 text-center font-semibold">Status</th>
               <th class="px-3 py-3 text-center font-semibold">Action</th>
@@ -95,8 +104,8 @@
           </thead>
           <tbody id="tableBody" class="divide-y divide-slate-200">
             <tr>
-              <td colspan="15" class="px-4 py-10 text-center text-slate-500">
-                No records found. Click <strong>Admin Upload Excel</strong> to upload <code>LIVE BIRTH - Nimai (1).xlsx</code> once.
+              <td colspan="13" class="px-4 py-10 text-center text-slate-500">
+                Loading data... If empty, click <strong>Admin Upload Excel</strong> to upload the report file once.
               </td>
             </tr>
           </tbody>
@@ -114,7 +123,7 @@
       </div>
       <form id="uploadForm" class="space-y-4">
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Select LIVE BIRTH - Nimai (1).xlsx</label>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Select Excel File (.xlsx)</label>
           <input type="file" id="excelFile" accept=".xlsx,.xls" required class="w-full text-sm border border-slate-300 rounded-lg p-2" />
         </div>
         <div>
@@ -126,14 +135,14 @@
           Replace existing data in database (if already uploaded)
         </label>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeUploadModal()" class="px-4 py-2 text-sm rounded-lg border border-slate-300 text-slate-700">Cancel</button>
+          <button type="button" onclick="closeUploadModal()" class="px-4 py-2 text-sm rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">Cancel</button>
           <button type="submit" class="px-4 py-2 text-sm rounded-lg bg-emerald-700 text-white font-semibold hover:bg-emerald-800">Upload &amp; Import</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Edit Modal -->
+  <!-- Edit & Verify Modal -->
   <div id="editModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl">
       <div class="flex justify-between items-center mb-3">
@@ -143,28 +152,35 @@
       <p id="editMeta" class="text-xs text-emerald-700 font-semibold bg-emerald-50 rounded-lg px-3 py-2 mb-4"></p>
       <form id="editForm" class="space-y-3">
         <input type="hidden" id="editId" />
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Live Birth (MR1 Cohort)</label>
-            <input type="number" min="0" id="editLb1" class="w-full border rounded-lg px-2 py-1.5 text-sm edit-num" required />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Govt. Normal</label>
+            <input type="number" min="0" id="editGovtNormal" class="w-full border rounded-lg px-2 py-1.5 text-sm edit-num" required />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">MR1</label>
-            <input type="number" min="0" id="editMr1" class="w-full border rounded-lg px-2 py-1.5 text-sm edit-num" required />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Govt. C-Delivery</label>
+            <input type="number" min="0" id="editGovtCDelivery" class="w-full border rounded-lg px-2 py-1.5 text-sm edit-num" required />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Live Birth (MR2 Cohort)</label>
-            <input type="number" min="0" id="editLb2" class="w-full border rounded-lg px-2 py-1.5 text-sm edit-num" required />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Private Normal</label>
+            <input type="number" min="0" id="editPrivateNormal" class="w-full border rounded-lg px-2 py-1.5 text-sm edit-num" required />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">MR2</label>
-            <input type="number" min="0" id="editMr2" class="w-full border rounded-lg px-2 py-1.5 text-sm edit-num" required />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Private C-Delivery</label>
+            <input type="number" min="0" id="editPrivateCDelivery" class="w-full border rounded-lg px-2 py-1.5 text-sm edit-num" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Trained Dai</label>
+            <input type="number" min="0" id="editTrainedDai" class="w-full border rounded-lg px-2 py-1.5 text-sm edit-num" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Untrained Dai</label>
+            <input type="number" min="0" id="editUntrainedDai" class="w-full border rounded-lg px-2 py-1.5 text-sm edit-num" required />
           </div>
         </div>
-        <div class="grid grid-cols-3 gap-2 text-center bg-slate-100 rounded-lg p-2 text-xs">
-          <div><span class="text-slate-500">Gap LB-MR1</span><div id="editGap1" class="font-bold text-slate-800 text-sm">0</div></div>
-          <div><span class="text-slate-500">Gap LB-MR2</span><div id="editGap2" class="font-bold text-slate-800 text-sm">0</div></div>
-          <div><span class="text-slate-500">Gap MR1-MR2</span><div id="editGap3" class="font-bold text-slate-800 text-sm">0</div></div>
+        <div class="flex items-center justify-between bg-slate-100 rounded-lg px-3 py-2">
+          <span class="text-xs font-semibold text-slate-600 uppercase">Recalculated Total Live Birth</span>
+          <span id="editCalcTotal" class="text-lg font-bold text-emerald-700">0</span>
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Remarks / Reason for Update</label>
