@@ -1,7 +1,7 @@
 {
-  "name": "subcentre-delivery-verification-portal",
-  "version": "1.0.0",
-  "description": "Sub-Centre Wise Delivery Report Verification Portal (Block Tufanganj-I) — Vercel + GitHub Ready",
+  "name": "livebirth-verification-portal",
+  "version": "2.0.0",
+  "description": "Sub-Centre Live Birth vs MR1 & MR2 Verification Portal (LIVE BIRTH - Nimai (1).xlsx) — Vercel + GitHub Ready",
   "main": "api/index.js",
   "scripts": {
     "start": "node api/index.js",
